@@ -189,13 +189,12 @@ describe('Automation Exercise API testing', () => {
             url: 'https://automationexercise.com/api/verifyLogin',
             form: true,
             body: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(405);
-                expect(data.message).to.eq('This request method is not supported.');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(405);
+            expect(data.message).to.eq('This request method is not supported.');
+        });
     });
 
     it('API 10: POST To Verify Login with invalid details', () => {
@@ -281,13 +280,12 @@ describe('Automation Exercise API testing', () => {
                 'Content-Type': 'application/x-www-form-urlencoded'
             },
             body: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(200);
-                expect(data.message).to.eq('User updated!');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(200);
+            expect(data.message).to.eq('User updated!');
+        });
     });
 
     it('API 14: GET user account detail by email', () => {
@@ -299,48 +297,47 @@ describe('Automation Exercise API testing', () => {
             method: 'GET',
             url: 'https://automationexercise.com/api/getUserDetailByEmail',
             qs: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(200);
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(200);
 
-                expect(data).to.have.property('user').and.not.empty;
-                expect(data.user).to.be.an('object').and.not.empty;
-                expect(data.user).to.have.property('id');
-                expect(data.user).to.have.property('name');
-                expect(data.user).to.have.property('email');
-                expect(data.user).to.have.property('title');
-                expect(data.user).to.have.property('birth_day');
-                expect(data.user).to.have.property('birth_month');
-                expect(data.user).to.have.property('birth_year');
-                expect(data.user).to.have.property('first_name');
-                expect(data.user).to.have.property('last_name');
-                expect(data.user).to.have.property('company');
-                expect(data.user).to.have.property('address1');
-                expect(data.user).to.have.property('address2');
-                expect(data.user).to.have.property('country');
-                expect(data.user).to.have.property('state');
-                expect(data.user).to.have.property('city');
-                expect(data.user).to.have.property('zipcode');
+            expect(data).to.have.property('user').and.not.empty;
+            expect(data.user).to.be.an('object').and.not.empty;
+            expect(data.user).to.have.property('id');
+            expect(data.user).to.have.property('name');
+            expect(data.user).to.have.property('email');
+            expect(data.user).to.have.property('title');
+            expect(data.user).to.have.property('birth_day');
+            expect(data.user).to.have.property('birth_month');
+            expect(data.user).to.have.property('birth_year');
+            expect(data.user).to.have.property('first_name');
+            expect(data.user).to.have.property('last_name');
+            expect(data.user).to.have.property('company');
+            expect(data.user).to.have.property('address1');
+            expect(data.user).to.have.property('address2');
+            expect(data.user).to.have.property('country');
+            expect(data.user).to.have.property('state');
+            expect(data.user).to.have.property('city');
+            expect(data.user).to.have.property('zipcode');
 
-                expect(data.user.id).to.be.a('number');
-                expect(data.user.name).to.be.a('string');
-                expect(data.user.email).to.be.a('string');
-                expect(data.user.title).to.be.a('string');
-                expect(data.user.birth_day).to.be.a('string');
-                expect(data.user.birth_month).to.be.a('string');
-                expect(data.user.birth_year).to.be.a('string');
-                expect(data.user.first_name).to.be.a('string');
-                expect(data.user.last_name).to.be.a('string');
-                expect(data.user.company).to.be.a('string');
-                expect(data.user.address1).to.be.a('string');
-                expect(data.user.address2).to.be.a('string');
-                expect(data.user.country).to.be.a('string');
-                expect(data.user.state).to.be.a('string');
-                expect(data.user.city).to.be.a('string');
-                expect(data.user.zipcode).to.be.a('string');
-            });
+            expect(data.user.id).to.be.a('number');
+            expect(data.user.name).to.be.a('string');
+            expect(data.user.email).to.be.a('string');
+            expect(data.user.title).to.be.a('string');
+            expect(data.user.birth_day).to.be.a('string');
+            expect(data.user.birth_month).to.be.a('string');
+            expect(data.user.birth_year).to.be.a('string');
+            expect(data.user.first_name).to.be.a('string');
+            expect(data.user.last_name).to.be.a('string');
+            expect(data.user.company).to.be.a('string');
+            expect(data.user.address1).to.be.a('string');
+            expect(data.user.address2).to.be.a('string');
+            expect(data.user.country).to.be.a('string');
+            expect(data.user.state).to.be.a('string');
+            expect(data.user.city).to.be.a('string');
+            expect(data.user.zipcode).to.be.a('string');
+        });
     });
 
     it('API 12: DELETE METHOD To Delete User Account', () => {
@@ -356,12 +353,11 @@ describe('Automation Exercise API testing', () => {
                 'Content-Type': 'application/x-www-form-urlencoded'
             },
             body: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(200);
-                expect(data.message).to.eq('Account deleted!');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(200);
+            expect(data.message).to.eq('Account deleted!');
+        });
     });
 });
