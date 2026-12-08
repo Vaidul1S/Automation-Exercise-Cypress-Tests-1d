@@ -50,7 +50,6 @@ describe('Automation Exercise API testing', () => {
                 expect(response.status).to.eq(200);
                 expect(response.body.responseCode).to.eq(405);
                 expect(response.body.message).to.eq('This request method is not supported.');
-
             });
     });
 
@@ -99,50 +98,48 @@ describe('Automation Exercise API testing', () => {
             url: 'https://automationexercise.com/api/searchProduct',
             form: true,
             body: searchText
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                console.log(response.body);
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            console.log(response.body);
 
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(200);
-                expect(data).to.have.property('products').and.to.be.an('array').and.not.empty;
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(200);
+            expect(data).to.have.property('products').and.to.be.an('array').and.not.empty;
 
-                data.products.forEach((p) => {
-                    expect(p).to.have.property('id');
-                    expect(p).to.have.property('name').contains('Jeans');
-                    expect(p).to.have.property('price');
-                    expect(p).to.have.property('brand');
-                    expect(p).to.have.property('category');
-                    expect(p.category).to.have.property('usertype');
-                    expect(p.category.usertype).to.have.property('usertype');
-                    expect(p.category).to.have.property('category');
-                });
-
-                data.products.forEach((p) => {
-                    expect(p.id).to.be.a('number');
-                    expect(p.name).to.be.a('string');
-                    expect(p.price).to.be.a('string');
-                    expect(p.brand).to.be.a('string');
-                    expect(p.category).to.be.an('object');
-                    expect(p.category.usertype).to.be.an('object');
-                    expect(p.category.usertype.usertype).to.be.a('string');
-                    expect(p.category.category).to.be.a('string');
-                });
+            data.products.forEach((p) => {
+                expect(p).to.have.property('id');
+                expect(p).to.have.property('name').contains('Jeans');
+                expect(p).to.have.property('price');
+                expect(p).to.have.property('brand');
+                expect(p).to.have.property('category');
+                expect(p.category).to.have.property('usertype');
+                expect(p.category.usertype).to.have.property('usertype');
+                expect(p.category).to.have.property('category');
             });
+
+            data.products.forEach((p) => {
+                expect(p.id).to.be.a('number');
+                expect(p.name).to.be.a('string');
+                expect(p.price).to.be.a('string');
+                expect(p.brand).to.be.a('string');
+                expect(p.category).to.be.an('object');
+                expect(p.category.usertype).to.be.an('object');
+                expect(p.category.usertype.usertype).to.be.a('string');
+                expect(p.category.category).to.be.a('string');
+            });
+        });
     });
 
     it('API 6: POST To Search Product without search_product parameter', () => {
         cy.request({
             method: 'POST',
             url: 'https://automationexercise.com/api/searchProduct'
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(400);
-                expect(data.message).to.eq('Bad request, search_product parameter is missing in POST request.');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(400);
+            expect(data.message).to.eq('Bad request, search_product parameter is missing in POST request.');
+        });
     });
 
     it('API 7: POST To Verify Login with valid details', () => {
@@ -156,13 +153,12 @@ describe('Automation Exercise API testing', () => {
             url: 'https://automationexercise.com/api/verifyLogin',
             form: true,
             body: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(200);
-                expect(data.message).to.eq('User exists!');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(200);
+            expect(data.message).to.eq('User exists!');
+        });
     });
 
     it('API 8: POST To Verify Login without email parameter', () => {
@@ -175,13 +171,12 @@ describe('Automation Exercise API testing', () => {
             url: 'https://automationexercise.com/api/verifyLogin',
             form: true,
             body: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(400);
-                expect(data.message).to.eq('Bad request, email or password parameter is missing in POST request.');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(400);
+            expect(data.message).to.eq('Bad request, email or password parameter is missing in POST request.');
+        });
     });
 
     it('API 9: DELETE To Verify Login', () => {
@@ -214,13 +209,12 @@ describe('Automation Exercise API testing', () => {
             url: 'https://automationexercise.com/api/verifyLogin',
             form: true,
             body: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(404);
-                expect(data.message).to.eq('User not found!');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(404);
+            expect(data.message).to.eq('User not found!');
+        });
     });
 
     it('API 11: POST To Create/Register User Account', () => {
@@ -251,13 +245,12 @@ describe('Automation Exercise API testing', () => {
                 'Content-Type': 'application/x-www-form-urlencoded'
             },
             body: user
-        })
-            .then((response) => {
-                expect(response.status).to.eq(200);
-                let data = JSON.parse(response.body);
-                expect(data.responseCode).to.eq(201);
-                expect(data.message).to.eq('User created!');
-            });
+        }).then((response) => {
+            expect(response.status).to.eq(200);
+            let data = JSON.parse(response.body);
+            expect(data.responseCode).to.eq(201);
+            expect(data.message).to.eq('User created!');
+        });
     });
 
     it('API 13: PUT METHOD To Update User Account', () => {
