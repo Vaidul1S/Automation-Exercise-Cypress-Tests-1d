@@ -31,7 +31,6 @@ describe('Automation Exercise API testing', () => {
                     expect(p.category.usertype.usertype).to.be.a('string');
                     expect(p.category.category).to.be.a('string');
                 });
-
             });
     });
 
