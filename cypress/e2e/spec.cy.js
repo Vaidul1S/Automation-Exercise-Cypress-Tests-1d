@@ -51,7 +51,6 @@ describe('Automation Exercise', () => {
     cy.contains('Delete Account').click();
 
     cy.contains('Account Deleted!').should('be.visible');
-
   });
 
   it('Test Case 3: Login User with incorrect email and password', () => {
@@ -71,7 +70,6 @@ describe('Automation Exercise', () => {
     cy.get('button[data-qa="login-button"]').click();
 
     cy.contains('Your email or password is incorrect!').should('be.visible');
-
   });
 
   it('Test Case 4: Logout User', () => {
