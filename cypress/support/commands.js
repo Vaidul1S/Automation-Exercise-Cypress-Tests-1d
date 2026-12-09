@@ -41,11 +41,8 @@ Cypress.Commands.add('createUser', () => {
     cy.get('input[data-qa="mobile_number"]').click().type('1234567890');
 
     cy.get('button[data-qa="create-account"]').click();
-
-    cy.get('[data-qa="continue-button"]').click();
-    
+    cy.get('[data-qa="continue-button"]').click();    
     cy.get('ul.navbar-nav li').contains('Logout').click();
-
     cy.log('atlikta');
 });
 
